@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart</title>
+  <style>
+    /* General Body Styling */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+      margin: 0;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    /* Cart Item Container Styling */
+    .cart-items {
+      background-color: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+    }
+
+    /* Cart Total Styling */
+    .cart-total {
+      font-size: 1.2em;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 20px;
+      color: #333;
+    }
+
+    /* Checkout Button Styling */
+    #checkout-btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    #checkout-btn:hover {
+      background-color: #ff5c4d;
+    }
+
+    /* Payment Modal Styling */
+    .payment-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      width: 300px;
+    }
+
+    .payment-option {
+      margin: 10px 0;
+      font-size: 1.1em;
+    }
+
+    .payment-option input {
+      margin-right: 10px;
+    }
+
+    /* Net Banking Input Styling */
+    .net-banking-inputs {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .net-banking-inputs select,
+    .net-banking-inputs input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .credit-card-info {
+      display: none;
+      margin-top: 10px;
+      font-size: 1em;
+      color: #333;
+    }
+
+    .close-btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      background-color: #ff6f61;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 20px;
+    }
+
+    .close-btn:hover {
+      background-color: #ff5c4d;
+    }
+
+    /* Green checkmark animation */
+    .checkmark-container {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .checkmark {
+      font-size: 3em;
+      color: green;
+      opacity: 0;
+      transform: scale(0);
+      animation: checkmark-animation 1s forwards;
+    }
+
+    /* Checkmark animation */
+    @keyframes checkmark-animation {
+      0% {
+        opacity: 0;
+        transform: scale(0);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Cart Item Styling */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-item p {
+      margin: 0;
+    }
+
+    /* Delivery Info Styling */
+    .delivery-info {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 1.2em;
+      color: #333;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>Your Shopping Cart</h1>
+  
+  <div class="cart-items" id="cart-items"></div>
+  <div class="cart-total" id="cart-total"></div>
+
+  <button id="checkout-btn">Proceed to Pay</button>
+
+  <!-- Payment Modal -->
+  <div class="payment-modal" id="payment-modal">
+    <div class="modal-content">
+      <h2>Select Payment Method</h2>
+      <div class="payment-option">
+        <input type="radio" id="cash-on-delivery" name="payment-method" value="Cash on Delivery">
+        <label for="cash-on-delivery">Cash on Delivery</label>
+      </div>
+      <div class="payment-option">
+        <input type="radio" id="credit-card" name="payment-method" value="Credit Card">
+        <label for="credit-card">Credit Card</label>
+      </div>
+      <div class="payment-option">
+        <input type="radio" id="net-banking" name="payment-method" value="Net Banking">
+        <label for="net-banking">Net Banking</label>
+      </div>
+
+      <!-- Net Banking Input Fields -->
+      <div class="net-banking-inputs" id="net-banking-inputs">
+        <label for="bank-name">Select Bank:</label>
+        <select id="bank-name">
+          <option value="">Select a bank</option>
+          <option value="State bank of india">State bank of india</option>
+          <option value="Bank of Baroda">Bank of Baroda</option>
+          <option value="Bank of Maharashtra">Bank of Maharashtra</option>
+          <option value="Saraswat Bank">Saraswat Bank</option>
+          <option value="Thane janta bank">Thane janta bank</option>
+          <option value="Panjab National Bank">Panjab National Bank</option>
+          <option value="HDFC Bank">HDFC Bank</option>
+          <option value="ICICI">ICICI</option>
+          <option value="Central Bank">Central Bank</option>
+          <option value="Bank Of India">Bank Of India</option>
+        </select>
+        <input type="text" id="account-number" placeholder="Account Number" required>
+      </div>
+
+      <!-- Credit Card Info -->
+      <div class="credit-card-info" id="credit-card-info">
+        <p>Please enter your card details:</p>
+        <input type="text" id="card-number" placeholder="Card Number" required>
+        <input type="text" id="expiry-date" placeholder="Expiry Date (MM/YY)" required>
+        <input type="text" id="cvv" placeholder="CVV" required>
+      </div>
+
+      <button class="close-btn" id="confirm-payment-btn">Confirm Payment</button>
+    </div>
+  </div>
+
+  <!-- Green Checkmark Animation -->
+  <div class="checkmark-container" id="checkmark-container">
+    <span class="checkmark">✔</span>
+    <p>Your order has been confirmed!</p>
+  </div>
+
+  <!-- Delivery Information -->
+  <div class="delivery-info" id="delivery-info"></div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartItemsContainer = document.getElementById('cart-items');
+    const cartTotalContainer = document.getElementById('cart-total');
+    const checkoutButton = document.getElementById('checkout-btn');
+    const paymentModal = document.getElementById('payment-modal');
+    const confirmPaymentButton = document.getElementById('confirm-payment-btn');
+    const checkmarkContainer = document.getElementById('checkmark-container');
+    const deliveryInfoContainer = document.getElementById('delivery-info');
+    const creditCardInfoContainer = document.getElementById('credit-card-info');
+    const netBankingInputsContainer = document.getElementById('net-banking-inputs');
+
+    // Function to display cart items
+    const displayCartItems = () => {
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<p class="empty-cart">Your cart is empty.</p>';
+        cartTotalContainer.textContent = '';
+        checkoutButton.disabled = true;
+        return;
+      }
+
+      let total = 0;
+      cartItemsContainer.innerHTML = '';  // Clear previous cart items
+
+      cart.forEach(item => {
+        total += parseFloat(item.price);
+
+        const cartItemDiv = document.createElement('div');
+        cartItemDiv.classList.add('cart-item');
+        cartItemDiv.innerHTML = ` 
+          <p>${item.name}</p>
+          <p>Rs ${item.price}</p>
+        `;
+        cartItemsContainer.appendChild(cartItemDiv);
+      });
+
+      cartTotalContainer.textContent = `Total: Rs ${total.toFixed(2)}`;
+      checkoutButton.disabled = false; // Enable checkout button if cart is not empty
+    };
+
+    // Handle checkout process
+    const handleCheckout = () => {
+      // Open the payment modal when the user clicks the checkout button
+      paymentModal.style.display = 'flex';
+    };
+
+    // Handle payment method selection
+    const handlePaymentMethodChange = () => {
+      const paymentMethod = document.querySelector('input[name="payment-method"]:checked').value;
+
+      // Reset input visibility
+      creditCardInfoContainer.style.display = 'none';
+      netBankingInputsContainer.style.display = 'none';
+
+      // Display relevant input fields based on selected payment method
+      if (paymentMethod === 'Credit Card') {
+        creditCardInfoContainer.style.display = 'block';
+      } else if (paymentMethod === 'Net Banking') {
+        netBankingInputsContainer.style.display = 'block';
+      }
+    };
+
+    // Handle confirmation of payment
+    const handlePaymentConfirmation = () => {
+      const paymentMethod = document.querySelector('input[name="payment-method"]:checked');
+      if (!paymentMethod) {
+        alert('Please select a payment method!');
+        return;
+      }
+
+      if (paymentMethod.value === 'Net Banking') {
+        const bankName = document.getElementById('bank-name').value;
+        const accountNumber = document.getElementById('account-number').value;
+        if (!bankName || !accountNumber) {
+          alert('Please fill out all the Net Banking details!');
+          return;
+        }
+        alert(`You have selected: ${paymentMethod.value} with Bank: ${bankName} and Account Number: ${accountNumber}.`);
+      } else if (paymentMethod.value === 'Credit Card') {
+        const cardNumber = document.getElementById('card-number').value;
+        const expiryDate = document.getElementById('expiry-date').value;
+        const cvv = document.getElementById('cvv').value;
+        if (!cardNumber || !expiryDate || !cvv) {
+          alert('Please fill out all the Credit Card details!');
+          return;
+        }
+        alert(`You have selected: ${paymentMethod.value} with Card Number: ${cardNumber}, Expiry Date: ${expiryDate}, CVV: ${cvv}.`);
+      } else {
+        alert(`You have selected: ${paymentMethod.value}`);
+      }
+
+      // Clear the cart after successful order
+      localStorage.removeItem('cart');
+
+      // Update the cart display
+      displayCartItems();
+
+      // Close the modal
+      paymentModal.style.display = 'none';
+
+      // Show a message indicating successful checkout
+      alert('Your order has been successfully placed!');
+
+      // Show the green checkmark animation
+      checkmarkContainer.style.display = 'block';
+
+      // Show estimated delivery date
+      const today = new Date();
+      const deliveryDate = new Date(today);
+      deliveryDate.setDate(today.getDate() + 3); // Estimate delivery in 3 days
+      const deliveryTime = `${deliveryDate.toLocaleDateString()} between 10:00 AM and 6:00 PM`;
+
+      deliveryInfoContainer.innerHTML = `Your order will be delivered on: <strong>${deliveryTime}</strong>`;
+    };
+
+    // Add event listener to checkout button
+    checkoutButton.addEventListener('click', handleCheckout);
+
+    // Add event listener to payment method selection
+    document.querySelectorAll('input[name="payment-method"]').forEach((input) => {
+      input.addEventListener('change', handlePaymentMethodChange);
+    });
+
+    // Add event listener to confirm payment button
+    confirmPaymentButton.addEventListener('click', handlePaymentConfirmation);
+
+    // Display cart items on page load
+    displayCartItems();
+  </script>
+
+</body>
+</html>
